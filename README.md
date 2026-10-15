@@ -69,25 +69,28 @@ GROQ_API_KEY=ta_cle_groq
 ```
 ## 📁 Structure du projet
 
-\`\`\`
+```text
 projet/
-├── chat.py                     # Application Streamlit principale
-├── indexer.py                  # Script d'indexation des documents
-├── eval_stock.py               # Script d'évaluation du système RAG
-├── pyproject.toml              # Dépendances gérées par uv
-├── data/                       # Documents sources
+│
+├── chat.py                     # Application Streamlit (interface utilisateur)
+├── indexer.py                  # Indexation des documents dans le vector store
+├── eval_stock.py               # Évaluation du système RAG avec RAGAS
+├── pyproject.toml              # Dépendances et configuration du projet (uv)
+│
+├── data/                       # Documents sources (PDF, DOCX, TXT, CSV…)
 ├── vector_db/                  # Index FAISS et chunks vectorisés
 ├── database/                   # Base SQLite des interactions
+│
 └── utils/                      # Modules utilitaires
-    ├── config.py               # Configuration de l'application
-    ├── database.py             # Gestion de la base de données
-    ├── query_classifier.py     # Classification des requêtes
-    ├── chunk_spacy.py          # Découpage des documents avec spaCy
+    ├── config.py               # Configuration globale de l'application
+    ├── database.py             # Gestion de la base de données SQLite
+    ├── query_classifier.py     # Classification des requêtes utilisateur
+    ├── chunk_spacy.py          # Découpage sémantique des documents avec spaCy
     ├── data_loader.py          # Chargement et extraction de contenu
     ├── eval_ragas.py           # Évaluation RAG avec RAGAS
-    ├── get_api_key.py          # Gestion des clés API
-    └── vector_store.py         # Gestion de l'index vectoriel
-\`\`\`
+    ├── get_api_key.py          # Gestion des clés API (Groq, Mistral)
+    └── vector_store.py         # Gestion de l'index vectoriel (FAISS)
+```
     
     
 
